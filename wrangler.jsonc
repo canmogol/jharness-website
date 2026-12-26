@@ -5,5 +5,7 @@
   "assets": {
     "directory": ".",
     "not_found_handling": "404-page"
-  }
+  },
+  // Cloudflare builds a preview of every pull request only when this block is here; it may be empty.
+  "previews": {}
 }
