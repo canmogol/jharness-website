@@ -1,0 +1,1612 @@
+/* jharness.dev (spec 207, D-236; spec 219, D-254): one black-and-white page, light and dark. */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/Inter-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/Inter-Bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/JetBrainsMono-Regular.woff2") format("woff2");
+}
+
+/* The palette. The visitor's setting picks it unless the theme button stored a choice in data-theme. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --mute: #525252;
+  --line: #e5e5e5;
+  --card: #fafafa;
+  --sun: none;
+  --moon: block;
+  --head: 72px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0a0a0a;
+    --fg: #f5f5f5;
+    --mute: #a3a3a3;
+    --line: #262626;
+    --card: #141414;
+    --sun: block;
+    --moon: none;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --fg: #f5f5f5;
+  --mute: #a3a3a3;
+  --line: #262626;
+  --card: #141414;
+  --sun: block;
+  --moon: none;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--head);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+a:hover {
+  opacity: 0.7;
+}
+
+:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.mono,
+code,
+pre {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+code {
+  font-size: 0.92em;
+}
+
+.fg {
+  color: var(--fg);
+}
+
+.mute {
+  color: var(--mute);
+}
+
+.skip {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  z-index: 10;
+  padding: 8px 12px;
+  background: var(--fg);
+  color: var(--bg);
+  border-radius: 6px;
+}
+
+.skip:focus {
+  top: 8px;
+}
+
+/* Header */
+
+.site-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 4px 24px;
+  min-height: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 28px;
+}
+
+.nav a {
+  text-decoration: none;
+  font-size: 14px;
+  padding: 10px 0;
+}
+
+.nav .brand {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  flex-grow: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.head-end {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.theme-toggle .sun {
+  display: var(--sun);
+}
+
+.theme-toggle .moon {
+  display: var(--moon);
+}
+
+/* Layout */
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section {
+  padding: 48px 0 72px;
+  border-top: 1px solid var(--line);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+.lead {
+  margin: 8px 0 36px;
+  color: var(--mute);
+}
+
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 40px;
+  align-items: start;
+}
+
+.more {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+pre {
+  margin: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+pre .c {
+  color: var(--mute);
+}
+
+/* Hero */
+
+.hero {
+  padding: 96px 0 80px;
+  border-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  max-width: 900px;
+}
+
+.hero .sub {
+  font-size: 20px;
+  color: var(--mute);
+  max-width: 680px;
+}
+
+.hero .sub b,
+.hero .sub code {
+  color: var(--fg);
+}
+
+.hero .status {
+  margin-top: -12px;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.hero .status a {
+  color: var(--fg);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.cmd {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--fg);
+  border-radius: 8px;
+  padding: 0 8px 0 16px;
+  min-height: 52px;
+  font-size: 14px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.cmd code {
+  font-size: 14px;
+  white-space: nowrap;
+  overflow-x: auto;
+  min-width: 0;
+  padding: 14px 0;
+  user-select: all;
+}
+
+.cmd .prompt {
+  color: var(--mute);
+  user-select: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  background: var(--fg);
+  color: var(--bg);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.cmd .btn {
+  flex: 0 0 auto;
+  min-height: 36px;
+  min-width: 72px;
+  padding: 0 12px;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 13px;
+}
+
+.btn.big {
+  border-radius: 8px;
+  padding: 0 20px;
+  min-height: 52px;
+  font-weight: 700;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+/* Demo videos (spec 208, D-238): two tabs, a video plays only when clicked */
+
+.demo {
+  padding: 0 0 72px;
+  border-top: 0;
+}
+
+.demo[hidden] {
+  display: none;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.tabs [role="tab"] {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 14px;
+  min-height: 40px;
+  padding: 0 16px;
+  cursor: pointer;
+}
+
+.tabs [role="tab"][aria-selected="true"] {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.demo video {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 960 / 600;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.demo .caption {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--mute);
+  max-width: 960px;
+}
+
+/* Features */
+
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tiles li {
+  background: var(--bg);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tiles .num {
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.tiles p {
+  font-size: 15px;
+  color: var(--mute);
+}
+
+.tiles a,
+.mute a {
+  color: var(--fg);
+}
+
+/* Nine tiles: one column on a phone, three otherwise, so no row has an empty cell. */
+@media (min-width: 640px) {
+  .tiles {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* How a step runs (spec 211): six lanes, top to bottom. On a phone each lane stacks its boxes; from 1000 px one grid
+   draws the wires: the next-step loop on the left, the fork to the sandbox and the proxy, and the binary's box. */
+
+.steps {
+  --wire: 2px;
+}
+
+.lane {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px minmax(0, 0.9fr);
+  gap: 12px 0;
+  align-items: center;
+  padding: 20px 0;
+  border-top: 1px dashed var(--line);
+}
+
+.lane:last-child {
+  border-bottom: 1px dashed var(--line);
+}
+
+.lane > * {
+  grid-column: 1;
+}
+
+.lane-name {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+}
+
+.lane-name svg {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+}
+
+.cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.cell.side {
+  grid-column: 3;
+}
+
+.cell.in::before,
+.cell.out::after {
+  content: "";
+  width: var(--wire);
+  background: var(--fg);
+}
+
+.cell.in::before {
+  height: 14px;
+  margin-bottom: 8px;
+}
+
+.cell.out::after {
+  display: none;
+}
+
+.node {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 72px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--bg);
+  border: 1px solid var(--fg);
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.cell.in > .node::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -9px;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top: 8px solid var(--fg);
+  border-bottom: 0;
+}
+
+.node b {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 700;
+}
+
+.node b.plain {
+  font-family: inherit;
+}
+
+.node span {
+  color: var(--mute);
+}
+
+.node.exit {
+  background: var(--card);
+  border: 1px dashed var(--mute);
+}
+
+.note {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--mute);
+}
+
+@media (max-width: 999px) {
+  .note.wide,
+  .note.n-6 {
+    grid-column: 2 / -1;
+    padding-left: 12px;
+  }
+
+  .node {
+    font-size: 14px;
+  }
+
+  /* Boxes side by side in a lane get the same height. */
+  .lane > .cell {
+    align-self: stretch;
+  }
+
+  .lane > .cell > .node {
+    flex: 1 1 auto;
+  }
+}
+
+.note a,
+.note code {
+  color: var(--fg);
+}
+
+/* An edge: a labelled arrow. Across on a phone for "no code" and "denied", down for "allowed" and "passes". */
+.edge {
+  position: relative;
+  margin: 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--fg);
+}
+
+.edge.e-nocode,
+.edge.e-denied,
+.edge.e-no {
+  grid-column: 2;
+  height: 28px;
+}
+
+.edge.e-nocode::before,
+.edge.e-denied::before,
+.edge.e-no::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 16px;
+  bottom: 4px;
+  height: var(--wire);
+  background: var(--fg);
+}
+
+.edge.e-nocode::after,
+.edge.e-denied::after,
+.edge.e-no::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  bottom: -1px;
+  border: 6px solid transparent;
+  border-left: 8px solid var(--fg);
+  border-right: 0;
+}
+
+.edge.e-nocode span,
+.edge.e-denied span,
+.edge.e-no span {
+  display: block;
+  text-align: center;
+  padding: 0 8px 0 0;
+  white-space: nowrap;
+}
+
+.edge.e-allowed,
+.edge.e-passes {
+  display: flex;
+  justify-content: center;
+  height: 36px;
+}
+
+.edge.e-allowed::before,
+.edge.e-passes::before {
+  content: "";
+  width: var(--wire);
+  height: 28px;
+  background: var(--fg);
+}
+
+.edge.e-allowed::after,
+.edge.e-passes::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top: 8px solid var(--fg);
+  border-bottom: 0;
+}
+
+.edge.e-allowed span,
+.edge.e-passes span {
+  position: absolute;
+  left: calc(50% + 10px);
+  top: 4px;
+}
+
+.binary {
+  position: relative;
+  margin: 28px 0 0;
+  padding: 28px 12px 0;
+  border: 1.5px dotted var(--mute);
+  border-radius: 14px;
+}
+
+.binary .lane:last-child {
+  border-bottom: 0;
+}
+
+.binary-label {
+  position: absolute;
+  top: 6px;
+  left: 14px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--mute);
+}
+
+.loop-note {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.sep,
+.binary-box,
+.loop-start,
+.loop-rail,
+.loop-end,
+.loop-label,
+.fork,
+.join {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .steps {
+    --name: 148px;
+    --loop: 88px;
+    --col: 200px;
+    --gap: 88px;
+    --gap2: 64px;
+    --rail: 32px;
+    position: relative;
+    display: grid;
+    grid-template-columns:
+      [name] var(--name) [loop] var(--loop) [a] var(--col) [ab] var(--gap) [b] var(--col) [bc] var(--gap2)
+      [c] minmax(0, 1fr) [end];
+    grid-template-rows: repeat(3, minmax(132px, auto)) minmax(176px, auto) repeat(2, minmax(132px, auto));
+    align-items: center;
+  }
+
+  .lane,
+  .binary {
+    display: contents;
+  }
+
+  .lane-1 > * { grid-row: 1; }
+  .lane-2 > * { grid-row: 2; }
+  .lane-3 > * { grid-row: 3; }
+  .lane-4 > * { grid-row: 4; }
+  .lane-5 > * { grid-row: 5; }
+  .lane-6 > * { grid-row: 6; }
+
+  .sep {
+    display: block;
+    grid-column: name / end;
+    align-self: start;
+    border-top: 1px dashed var(--line);
+  }
+
+  .s1 { grid-row: 1; }
+  .s2 { grid-row: 2; }
+  .s3 { grid-row: 3; }
+  .s4 { grid-row: 4; }
+  .s5 { grid-row: 5; }
+  .s6 { grid-row: 6; }
+  .s7 { grid-row: 6; align-self: end; }
+
+  .lane-name {
+    grid-column: name;
+    align-self: stretch;
+    margin: 12px 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+  }
+
+  .lane-name svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .cell {
+    grid-column: a;
+    align-self: stretch;
+  }
+
+  .cell::before,
+  .cell::after {
+    content: "";
+    flex: 1 1 0;
+    min-height: 12px;
+    width: var(--wire);
+  }
+
+  .cell.in::before {
+    height: auto;
+    margin-bottom: 0;
+  }
+
+  .cell.out::after {
+    display: block;
+    background: var(--fg);
+  }
+
+  .cell.side,
+  .cell.permission {
+    grid-column: b;
+  }
+
+  .cell.stops {
+    grid-column: c;
+    justify-self: start;
+    width: min(124px, 100%);
+  }
+
+  .cell.stops .node {
+    font-size: 14px;
+  }
+
+  .cell.result {
+    grid-column: a / bc;
+  }
+
+  .cell.result .node {
+    width: var(--col);
+  }
+
+  .node {
+    width: var(--col);
+    min-height: 76px;
+  }
+
+  .cell.stops .node {
+    width: 100%;
+  }
+
+  .note {
+    grid-column: c;
+    padding-left: 24px;
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  .note.wide {
+    grid-column: b / end;
+    padding: 0 16px 0 0;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .note.n-4 {
+    grid-column: a / b;
+    align-self: end;
+    padding: 0 0 8px;
+  }
+
+  .note.n-6 {
+    grid-column: bc / end;
+    padding: 0 16px 0 24px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .edge.e-nocode,
+  .edge.e-passes {
+    grid-column: ab;
+  }
+
+  .edge.e-no {
+    grid-column: bc;
+  }
+
+  .edge.e-nocode,
+  .edge.e-passes,
+  .edge.e-no {
+    display: block;
+    height: var(--wire);
+    background: none;
+  }
+
+  .edge.e-nocode::before,
+  .edge.e-passes::before,
+  .edge.e-no::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 8px;
+    top: 0;
+    bottom: auto;
+    width: auto;
+    height: var(--wire);
+    background: var(--fg);
+  }
+
+  .edge.e-nocode::after,
+  .edge.e-passes::after,
+  .edge.e-no::after {
+    content: "";
+    position: absolute;
+    left: auto;
+    right: 0;
+    top: -5px;
+    bottom: auto;
+    margin: 0;
+    border: 6px solid transparent;
+    border-left: 8px solid var(--fg);
+    border-right: 0;
+  }
+
+  .edge.e-nocode span,
+  .edge.e-passes span,
+  .edge.e-no span {
+    position: absolute;
+    left: 0;
+    right: 8px;
+    top: auto;
+    bottom: 6px;
+    padding: 0;
+    text-align: center;
+  }
+
+  /* "allowed" only labels the permission's own wire down to the fork. */
+  .edge.e-allowed {
+    grid-column: b;
+    align-self: end;
+    display: block;
+    height: auto;
+    padding: 0 0 10px calc(var(--col) / 2 + 12px);
+  }
+
+  .edge.e-allowed::before,
+  .edge.e-allowed::after {
+    display: none;
+  }
+
+  .edge.e-allowed span {
+    position: static;
+  }
+
+  /* The reviewer's "denied": up from the reviewer, over the permission box, down into stops. */
+  .edge.e-denied {
+    grid-column: a / end;
+    align-self: center;
+    height: calc(76px + 36px);
+    pointer-events: none;
+  }
+
+  .edge.e-denied::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(var(--col) * 0.75);
+    width: calc(var(--col) * 0.25 + var(--gap) + var(--col) + var(--gap2) + 62px);
+    right: auto;
+    bottom: auto;
+    height: 18px;
+    background: none;
+    border: var(--wire) solid var(--fg);
+    border-bottom: 0;
+  }
+
+  .edge.e-denied::after {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: calc(var(--col) + var(--gap) + var(--col) + var(--gap2) + 62px - 7px);
+    right: auto;
+    bottom: auto;
+    border: 6px solid transparent;
+    border-top: 8px solid var(--fg);
+    border-bottom: 0;
+  }
+
+  .edge.e-denied span {
+    position: absolute;
+    left: var(--col);
+    width: var(--gap);
+    top: -22px;
+    bottom: auto;
+    padding: 0;
+    text-align: center;
+  }
+
+  .cell.stops2 {
+    display: none;
+  }
+
+  .binary-box {
+    display: block;
+    grid-column: a / end;
+    grid-row: 2 / 7;
+    align-self: stretch;
+    margin: 8px 0 8px -20px;
+    border: 1.5px dotted var(--mute);
+    border-radius: 14px;
+  }
+
+  .binary-label {
+    grid-column: b / end;
+    white-space: nowrap;
+    grid-row: 2;
+    top: auto;
+    left: auto;
+    align-self: start;
+    justify-self: end;
+    margin: 14px 16px 0 0;
+  }
+
+  .fork,
+  .join {
+    display: block;
+    grid-column: a / bc;
+    align-self: start;
+    height: var(--wire);
+    margin: 0 calc(var(--col) / 2 - var(--wire) / 2);
+    background: var(--fg);
+  }
+
+  .fork { grid-row: 5; }
+  .join { grid-row: 6; }
+
+  /* The loop: from the result left to the rail, up the rail, and right into the model. */
+  .loop-start,
+  .loop-end {
+    display: block;
+    position: relative;
+    grid-column: loop / b;
+    align-self: stretch;
+  }
+
+  .loop-start { grid-row: 1; grid-column: loop; }
+  .loop-end { grid-row: 6; }
+
+  .loop-start::before,
+  .loop-end::before {
+    content: "";
+    position: absolute;
+    left: var(--rail);
+    width: var(--wire);
+    background: var(--fg);
+  }
+
+  .loop-start::before {
+    top: 50%;
+    bottom: 0;
+  }
+
+  .loop-end::before {
+    top: 0;
+    height: 50%;
+  }
+
+  .loop-start::after,
+  .loop-end::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - var(--wire) / 2);
+    left: var(--rail);
+    right: 8px;
+    height: var(--wire);
+    background: var(--fg);
+  }
+
+  .loop-end::after {
+    right: 0;
+  }
+
+  .loop-rail {
+    display: block;
+    grid-column: loop;
+    grid-row: 2 / 6;
+    align-self: stretch;
+    margin-left: var(--rail);
+    width: var(--wire);
+    background: var(--fg);
+  }
+
+  .loop-label {
+    display: block;
+    grid-column: loop;
+    grid-row: 4;
+    padding-left: calc(var(--rail) + 12px);
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  .loop-note {
+    display: none;
+  }
+
+  .cell,
+  .note,
+  .edge,
+  .lane-name,
+  .binary-label,
+  .loop-label {
+    position: relative;
+    z-index: 1;
+  }
+
+  .cell.result {
+    z-index: 2;
+  }
+}
+
+/* The loop's arrowhead, into the model's left side. */
+@media (min-width: 1000px) {
+  .lane-1 .cell .node::after {
+    content: "";
+    position: absolute;
+    left: -9px;
+    top: 50%;
+    margin-top: -6px;
+    border: 6px solid transparent;
+    border-left: 8px solid var(--fg);
+    border-right: 0;
+  }
+}
+
+.rules {
+  margin-top: 48px;
+}
+
+.rules h3,
+.side h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--mute);
+  font-size: 15px;
+}
+
+.list code {
+  color: var(--fg);
+}
+
+/* What the model can call (spec 211): the api methods by group, then a sample step. */
+
+.api-groups {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.api-groups li {
+  background: var(--bg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.api-groups h3 {
+  font-size: 16px;
+}
+
+.api-groups .names {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--mute);
+}
+
+.api-groups .names code {
+  font-size: inherit;
+  color: var(--fg);
+}
+
+/* Six groups: one column on a phone, two on a tablet, three otherwise. */
+@media (min-width: 640px) {
+  .api-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .api-groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.api-sample {
+  margin-top: 24px;
+  gap: 24px;
+}
+
+/* Reviewer */
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.card a {
+  font-weight: 700;
+}
+
+.lead.tight {
+  margin-bottom: 20px;
+}
+
+/* Models */
+
+.models-line {
+  margin: 8px 0 0;
+  font-size: 18px;
+}
+
+.after {
+  margin-top: 20px;
+  font-size: 15px;
+  color: var(--mute);
+}
+
+/* Extend */
+
+.ext {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ext li {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.ext b {
+  display: block;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 13px;
+}
+
+.ext span {
+  display: block;
+  font-size: 14px;
+  color: var(--mute);
+  margin-top: 4px;
+}
+
+.fn {
+  margin-top: 16px;
+  border: 1px solid var(--fg);
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: baseline;
+}
+
+.fn b {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 13px;
+}
+
+.fn p {
+  flex: 1 1 min(420px, 100%);
+  font-size: 15px;
+  color: var(--mute);
+}
+
+.themes-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: baseline;
+  margin: 48px 0 16px;
+}
+
+.themes-head h3 {
+  font-size: 22px;
+}
+
+.themes-head p {
+  color: var(--mute);
+  font-size: 15px;
+}
+
+/* 17 themes in rows of 6, 5 or 3 by width; the last row stretches, so no cell is empty and none is alone. */
+.themes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.themes li {
+  flex: 1 1 calc((100% - 60px) / 6);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.themes svg {
+  display: block;
+  width: 100%;
+  height: 64px;
+}
+
+.themes span {
+  display: block;
+  padding: 8px 10px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  border-top: 1px solid var(--line);
+}
+
+/* Install */
+
+#install {
+  padding-bottom: 88px;
+}
+
+#install .lead {
+  margin-bottom: 28px;
+}
+
+.verify {
+  margin: -12px 0 24px;
+  max-width: 760px;
+  font-size: 15px;
+  color: var(--mute);
+}
+
+.verify b,
+.verify code {
+  color: var(--fg);
+}
+
+.verify + .verify {
+  margin-top: -14px;
+}
+
+.verify code,
+.verify .long span {
+  white-space: nowrap;
+}
+
+/* A command too long for a phone: it wraps, but only between its words. */
+.verify .long {
+  white-space: normal;
+}
+
+.lead a {
+  color: var(--fg);
+}
+
+/* One block per command, each with its Copy button; full width; from 900 px the two run steps sit side by side. */
+.install {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+/* The Copy button sits over the block's first line, the comment, which wraps short of it. */
+.code {
+  position: relative;
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.code pre {
+  height: 100%;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+}
+
+.code pre .c:first-child {
+  display: block;
+  min-height: 34px;
+  padding-right: 84px;
+  white-space: pre-wrap;
+}
+
+.code .btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  min-height: 36px;
+  min-width: 72px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+@media (min-width: 900px) {
+  .install {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .code.wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.threat {
+  margin-top: 28px;
+}
+
+/* Footer */
+
+footer {
+  border-top: 1px solid var(--line);
+}
+
+footer .inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+footer .brand {
+  color: var(--fg);
+}
+
+/* Below 900 px the menu is its own row; GitHub and the toggle stay on the first, beside the name. */
+@media (max-width: 899px) {
+  .menu {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .head-end {
+    margin-left: auto;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 999px) {
+  .themes li {
+    flex-basis: calc((100% - 48px) / 5);
+  }
+}
+
+/* On a phone the header scrolls away with the page. */
+@media (max-width: 639px) {
+  html {
+    scroll-padding-top: 8px;
+  }
+
+  .site-head {
+    position: static;
+  }
+
+  .themes {
+    gap: 8px;
+  }
+
+  .themes li {
+    flex-basis: calc((100% - 16px) / 3);
+  }
+
+  .themes svg {
+    height: 56px;
+  }
+}
+
+/* Touch screens and phones: every link and button at least 44 px tall. */
+@media (max-width: 639px), (pointer: coarse) {
+  .nav a,
+  footer .inner a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  footer .inner {
+    gap: 0 24px;
+  }
+
+  .cmd .btn,
+  .code .btn,
+  .tabs [role="tab"] {
+    min-height: 44px;
+  }
+
+  .code .btn {
+    top: 8px;
+    right: 8px;
+  }
+
+  .code pre .c:first-child {
+    min-height: 40px;
+  }
+
+  .more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav {
+    min-height: 52px;
+    padding: 4px 16px;
+    gap: 0 20px;
+  }
+
+  .menu {
+    gap: 0 16px;
+  }
+
+  main {
+    padding: 0 16px;
+  }
+
+  .hero {
+    padding: 56px 0 56px;
+  }
+
+  .hero .sub {
+    font-size: 18px;
+  }
+
+  .cmd {
+    width: 100%;
+  }
+
+  .btn.big {
+    width: 100%;
+  }
+
+  footer .inner {
+    padding: 28px 16px;
+  }
+}
+
+/* 404.html */
+
+.notfound {
+  padding: 96px 24px;
+}
+
+.notfound .brand {
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 48px;
+}
+
+.notfound .brand a {
+  text-decoration: none;
+}
+
+.notfound h1 {
+  font-size: 48px;
+  letter-spacing: -0.03em;
+}
+
+.notfound .lead a {
+  color: var(--fg);
+}
